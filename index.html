@@ -1,0 +1,233 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CyberSafe — Cyber Awareness</title>
+  <meta name="description" content="CyberSafe: Learn to stay safe online with short courses, alerts, tests and community support." />
+  <style>
+    :root{--accent:#0b74de;--muted:#6b7280;--card:#ffffff;--bg:#f6fbff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;line-height:1.45;background:var(--bg);color:#0f1724}
+    header{background:linear-gradient(90deg,#fff 0%,#f0f7ff 100%);padding:28px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a.primary{background:var(--accent);color:white}.container{max-width:1100px;margin:28px auto;padding:0 18px}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+.hero h1{font-size:28px;margin:0 0 12px}
+.hero p{color:var(--muted);margin:0 0 18px}
+.cta-row{display:flex;gap:12px;align-items:center}
+.btn{display:inline-block;padding:10px 16px; meborder-radius:10px;text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--accent);color:white}
+.btn-ghost{border:1px solid #d1d5db;background:white;color:var(--accent)}
+
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.feature{padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);text-align:center}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+.plan{padding:18px;border-radius:12px;text-align:center;border:1px solid #e6eefc}
+.plan h3{margin:6px 0}
+.price{font-size:22px;font-weight:700;margin:6px 0}
+.benefits{list-style:none;padding:0;margin:12px 0;color:var(--muted)}
+
+.faq{margin-top:18px}
+footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted)}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45)}
+.modal{width:420px;max-width:94%;background:white;padding:18px;border-radius:12px}
+label{display:block;margin:8px 0 6px;font-size:13px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;}
+  .features{grid-template-columns:repeat(1,1fr)}
+  .plans{grid-template-columns:1fr}
+  nav{display:none}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CS</div>
+      <div>
+        <div style="font-weight:700">CyberSafe</div>
+        <div style="font-size:12px;color:var(--muted)">Learn. Protect. Report.</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#plans">Plans</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" onclick="openModal('contact')">Subscribe</a>
+    </nav>
+  </header>  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Stay safe online — simple, practical cyber awareness for everyone</h1>
+        <p>Short interactive lessons, phishing drills, security checklists, and instant alerts for threats. Designed for students, parents and small businesses.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" onclick="openModal('basic', 99, 'Basic')">Start Basic — ₹99</a>
+          <a class="btn btn-ghost" onclick="scrollToPlans()">View Plans</a>
+        </div><div class="card" style="margin-top:18px">
+      <strong>What you'll get</strong>
+      <div class="features">
+        <div class="feature">
+          <strong>Micro-courses</strong>
+          <div style="font-size:13px;color:var(--muted)">5–10 minute lessons</div>
+        </div>
+        <div class="feature">
+          <strong>Phishing simulator</strong>
+          <div style="font-size:13px;color:var(--muted)">Learn by doing</div>
+        </div>
+        <div class="feature">
+          <strong>Weekly alerts</strong>
+          <div style="font-size:13px;color:var(--muted)">Real threat updates</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="text-align:left">
+      <h3 style="margin-top:0">Quick self-check</h3>
+      <p style="color:var(--muted)">Answer 3 quick questions and get a short checklist for improving your security.</p>
+      <form id="quickCheck" onsubmit="return runCheck(event)">
+        <label>Do you reuse passwords?</label>
+        <select id="q1"><option value="no">No</option><option value="sometimes">Sometimes</option><option value="yes">Yes</option></select>
+        <label>Do you use 2FA (two-factor) where available?</label>
+        <select id="q2"><option value="yes">Yes</option><option value="sometimes">Sometimes</option><option value="no">No</option></select>
+        <label>Have you reported a suspicious message in last 6 months?</label>
+        <select id="q3"><option value="no">No</option><option value="yes">Yes</option></select>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn btn-primary" type="submit">Run check</button>
+          <button type="button" class="btn btn-ghost" onclick="openModal('contact')">Get human help</button>
+        </div>
+      </form>
+      <div id="checkResult" style="margin-top:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" style="margin-top:18px">
+  <h2>Subscription plans</h2>
+  <p style="color:var(--muted);margin-top:6px">Choose a plan that fits — monthly billing. Safe payments via Razorpay/Stripe (placeholder).</p>
+  <div class="plans">
+    <div class="plan card">
+      <h3>Basic</h3>
+      <div class="price">₹99 <small style="font-weight:400">/ month</small></div>
+      <ul class="benefits">
+        <li>Access to micro-courses</li>
+        <li>Monthly alerts</li>
+        <li>Email support</li>
+      </ul>
+      <button class="btn btn-primary" onclick="openModal('basic',99,'Basic')">Subscribe ₹99</button>
+    </div>
+
+    <div class="plan card">
+      <h3>Average</h3>
+      <div class="price">₹299 <small style="font-weight:400">/ month</small></div>
+      <ul class="benefits">
+        <li>Everything in Basic</li>
+        <li>Phishing simulator</li>
+        <li>Monthly quiz & certificate</li>
+      </ul>
+      <button class="btn btn-primary" onclick="openModal('average',299,'Average')">Subscribe ₹299</button>
+    </div>
+
+    <div class="plan card">
+      <h3>Advance</h3>
+      <div class="price">₹499 <small style="font-weight:400">/ month</small></div>
+      <ul class="benefits">
+        <li>Everything in Average</li>
+        <li>Priority support</li>
+        <li>Reports for teams</li>
+      </ul>
+      <button class="btn btn-primary" onclick="openModal('advance',499,'Advance')">Subscribe ₹499</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+  <div class="card" style="margin-top:12px">
+    <strong>Do you offer annual billing?</strong>
+    <p style="color:var(--muted)">Yes — contact us for a discounted annual plan and team pricing.</p>
+    <strong>How do I pay?</strong>
+    <p style="color:var(--muted)">Payments are processed through secure gateways. This demo uses a placeholder form.</p>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> CyberSafe — Built for awareness. <span style="display:block;margin-top:8px;color:var(--muted)">Made with ❤️</span>
+</footer>
+
+  </main>  <!-- Modal -->  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal card">
+      <h3 id="modalTitle">Subscribe</h3>
+      <form id="subscribeForm" onsubmit="return handleSubscribe(event)">
+        <label>Name</label>
+        <input id="name" required placeholder="Your name" />
+        <label>Email</label>
+        <input id="email" type="email" required placeholder="you@example.com" />
+        <label>Plan</label>
+        <input id="plan" readonly />
+        <label>Amount</label>
+        <input id="amount" readonly />
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" id="payBtn">Pay</button>
+        </div>
+      </form>
+    </div>
+  </div>  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openModal(key, amount, title){
+      const backdrop = document.getElementById('modalBackdrop');
+      document.getElementById('modalTitle').textContent = title ? `Subscribe — ${title}` : 'Subscribe';
+      document.getElementById('plan').value = title || (key || 'Plan');
+      document.getElementById('amount').value = amount ? '₹' + amount + ' / month' : '';
+      backdrop.style.display = 'flex';
+      document.getElementById('name').focus();
+    }
+    function closeModal(){document.getElementById('modalBackdrop').style.display='none';}
+    // close on backdrop click
+    document.getElementById('modalBackdrop').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+    function handleSubscribe(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const plan = document.getElementById('plan').value;
+      const amount = document.getElementById('amount').value;
+      if(!name||!email){alert('Please fill name and email.');return false}
+      // placeholder for payment integration
+      // In production: call backend to create payment order (Razorpay/Stripe) and redirect to gateway.
+      alert(`Thanks ${name}!\nWe would now start the payment flow for ${plan} — ${amount}.\n(Placeholder in demo)`);
+      closeModal();
+      return false;
+    }
+
+    function runCheck(e){
+      e.preventDefault();
+      const q1=document.getElementById('q1').value;
+      const q2=document.getElementById('q2').value;
+      const q3=document.getElementById('q3').value;
+      let score=0; if(q1==='no') score+=2; if(q2==='yes') score+=2; if(q3==='yes') score+=1;
+      const res=document.getElementById('checkResult');
+      if(score>=4) res.textContent='Good: Your basic habits look safe. Continue using 2FA and unique passwords.';
+      else if(score>=2) res.textContent='Medium: You have some good practices but there is room to improve.';
+      else res.textContent='High risk: Please start with our Basic course and enable 2FA right away.';
+      return false;
+    }
+
+    function scrollToPlans(){document.getElementById('plans').scrollIntoView({behavior:'smooth'});}
+  </script></body>
+    </html>
